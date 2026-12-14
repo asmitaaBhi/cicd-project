@@ -10,5 +10,11 @@ jobs:
       - name: Get Code
         uses: actions/checkout@v4
 
-      - name: Check Pipeline
-        run: echo "My First CI Pipeline is Running!"
+      - name: Check Website File
+        run: test -f index.html
+
+      - name: Test Website Content
+        run: grep -q "My First CI/CD Project" index.html
+
+      - name: Success Message
+        run: echo "All tests passed successfully!"
